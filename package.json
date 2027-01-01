@@ -1,0 +1,26 @@
+{
+  "name": "asana-to-pr-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev": "node --env-file-if-exists=.env.local scripts/dev.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "setup:owner": "bash scripts/setup-owner.sh",
+    "test:browser": "node scripts/browser-smoke.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.0"
+  }
+}

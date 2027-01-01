@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f1e8;
+  --panel: #fffcf5;
+  --ink: #24211e;
+  --quiet: #59534a;
+  --line: #d4cdbf;
+  --night: #242821;
+  --lime: #dce991;
+  --focus: #7138b3;
+  --radius: .625rem;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --serif: Georgia, Cambria, serif;
+}
