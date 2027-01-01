@@ -64,3 +64,14 @@ The following supersedes earlier notes about which build features are shipped.
 - Live Asana comments and live client GitHub draft PR publication require
   operator-configured authorized test targets and credentials. The above
   suites did not post to clients or mutate an external target.
+
+### Actual temporary Ollama verification
+
+Using the official verified Linux Ollama runtime and the local
+qwen2.5-coder:1.5b model, an authenticated fictional ticket through the real
+frontend proxy produced a validated three-option estimate draft. A separate
+synthetic Git fixture verified real AI-generated code suggestions and isolated
+candidate creation after a second explicit approval. The source checkout was
+unchanged. No private tickets, client repos, credentials, or hosted model were
+used in either run. The temporary processes were stopped; normal app use
+still requires configuring a trusted local model.

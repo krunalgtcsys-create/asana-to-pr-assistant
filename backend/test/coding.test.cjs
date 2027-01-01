@@ -22,7 +22,7 @@ test('code drafting sends pinned files only after a matching confirmation and ne
   const delivery={list:()=>({mappings:[{id:'mapping',checkout:source,ref:'main',baseCommit:commit}],estimates:[{id:'estimate',revision:3}]})};
   const service=new CodingService(tickets,delivery);
   t.after(()=>service.onModuleDestroy());
-  let patch='diff --git a/example.ts b/example.ts\n--- a/example.ts\n+++ b/example.ts\n@@ -1 +1 @@\n-export const label = "before";\n+export const label = "after";\n';
+  let edits=[{path:'example.ts',content:'export const label = "after";\n'}];
   const fetch=t.mock.method(globalThis,'fetch',async(url,init)=>{
     if(url.endsWith('/api/tags'))return Response.json({models:[{name:'fixture-local:latest',size:19000000}]});
     assert.equal(url,'http://127.0.0.1:11434/api/chat');
@@ -31,7 +31,7 @@ test('code drafting sends pinned files only after a matching confirmation and ne
     assert.deepEqual(material.files.map(x=>x.path),['example.ts']);
     assert.equal(material.files[0].contents,'export const label = "before";\n');
     assert(!payload.messages[1].content.includes('do-not-read'));
-    return Response.json({message:{content:JSON.stringify({patch})}});
+    return Response.json({message:{content:JSON.stringify({edits})}});
   });
   const body={ticketId:'ticket',revision:3,mappingId:'mapping',estimateId:'estimate',paths:['example.ts']};
   assert.throws(()=>service.create({...body,paths:['.env']}),e=>e.getStatus()===400);
@@ -47,7 +47,7 @@ test('code drafting sends pinned files only after a matching confirmation and ne
   assert.equal(g('status','--porcelain').trim(),'');
   assert.equal((await service.generate(proposal.id,{revision:3,baseCommit:commit})).id,proposal.id);
   assert.equal(fetch.mock.callCount(),2);
-  patch=patch.replaceAll('example.ts','other.ts');
+  edits=[{path:'other.ts',content:'export const label = "after";\n'}];
   const other=service.create(body);
   assert.equal((await service.generate(other.id,{revision:3,baseCommit:commit})).status,'failed');
   assert.equal(g('rev-parse','HEAD').trim(),commit);
